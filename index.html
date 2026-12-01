@@ -1,353 +1,1073 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoAirdrop Hub - Futuristic Crypto Platform</title>
-    <style>
-        /* =========================================
-           1. GLOBAL STYLES & VARIABLES (Colors)
-           ========================================= */
-        :root {
-            --bg-dark: #05070f;
-            --bg-navy: #0a0b14;
-            --neon-blue: #00f3ff;
-            --crypto-green: #00ff88;
-            --neon-purple: #b026ff;
-            --text-main: #e0e6ed;
-            --text-muted: #8b9bb4;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CryptoDropX — Futuristic Crypto Airdrops, News & Rewards</title>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+<!-- ================= SEO ================= -->
+<meta name="description" content="CryptoDropX — Discover verified crypto airdrops, testnet rewards, DeFi quests and blockchain news. Track live, upcoming and ended airdrops with full eligibility guides." />
+<meta name="keywords" content="crypto airdrop, airdrops 2026, bitcoin airdrop, ethereum airdrop, testnet airdrop, defi rewards, crypto news, blockchain" />
+<meta name="author" content="CryptoDropX" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#05070f" />
+<link rel="canonical" href="https://cryptodropx.example/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CryptoDropX" />
+<meta property="og:title" content="CryptoDropX — Futuristic Crypto Airdrop Hub" />
+<meta property="og:description" content="Verified airdrops, rewards & blockchain news in one futuristic dashboard." />
+<meta property="og:url" content="https://cryptodropx.example/" />
+<meta property="og:image" content="https://cryptodropx.example/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@cryptodropx" />
+<meta name="twitter:title" content="CryptoDropX — Futuristic Crypto Airdrop Hub" />
+<meta name="twitter:description" content="Verified airdrops, rewards & blockchain news." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"CryptoDropX","url":"https://cryptodropx.example/",
+"potentialAction":{"@type":"SearchAction","target":"https://cryptodropx.example/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
+<style>
+/* ============================================================
+   1. THEME TOKENS
+============================================================ */
+:root{
+  --bg:#05070f; --bg2:#080d1c; --bg3:#0b1226;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.07);
+  --stroke:rgba(255,255,255,.09);
+  --txt:#e9f0ff; --muted:#8fa1c4;
+  --blue:#00d4ff; --green:#00ff9d; --purple:#a855f7; --pink:#ff4ecd;
+  --danger:#ff5c72; --warn:#ffb020;
+  --glow-blue:0 0 24px rgba(0,212,255,.45);
+  --glow-green:0 0 24px rgba(0,255,157,.40);
+  --glow-purple:0 0 30px rgba(168,85,247,.45);
+  --radius:18px; --nav-h:70px;
+  --font-d:'Orbitron',system-ui,sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,sans-serif;
+  --net-dot:rgba(0,212,255,.75); --net-line:0,212,255;
+}
+html[data-theme="light"]{
+  --bg:#eef3fb; --bg2:#e6edf9; --bg3:#ffffff;
+  --panel:rgba(10,20,50,.04); --panel-2:rgba(10,20,50,.07);
+  --stroke:rgba(10,25,60,.12);
+  --txt:#0a1330; --muted:#4d5f83;
+  --blue:#0077ff; --green:#00a86b; --purple:#7c3aed;
+  --glow-blue:0 0 18px rgba(0,119,255,.25);
+  --glow-green:0 0 18px rgba(0,168,107,.25);
+  --glow-purple:0 0 20px rgba(124,58,237,.25);
+  --net-dot:rgba(0,90,200,.55); --net-line:0,90,200;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b); background:var(--bg); color:var(--txt);
+  overflow-x:hidden; line-height:1.65; -webkit-font-smoothing:antialiased;
+  transition:background .45s ease,color .45s ease;
+}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+::selection{background:var(--blue);color:#00121a}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--purple));border-radius:9px}
 
-        /* =========================================
-           2. LOADING ANIMATION
-           ========================================= */
-        #loader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg-dark); display: flex; justify-content: center; align-items: center;
-            z-index: 9999; transition: opacity 0.5s, visibility 0.5s;
-        }
-        .loader-spinner {
-            width: 60px; height: 60px; border: 3px solid transparent;
-            border-top-color: var(--neon-blue); border-bottom-color: var(--neon-purple);
-            border-radius: 50%; animation: spin 1s linear infinite;
-            box-shadow: 0 0 20px var(--neon-blue);
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
+/* ============================================================
+   2. BACKGROUND LAYERS (particles / coins / glows)
+============================================================ */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite}
+.blob.b1{width:520px;height:520px;background:var(--blue);top:-160px;left:-120px}
+.blob.b2{width:460px;height:460px;background:var(--purple);top:35%;right:-160px;animation-delay:-7s}
+.blob.b3{width:400px;height:400px;background:var(--green);bottom:-160px;left:30%;animation-delay:-13s;opacity:.22}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-50px) scale(1.12)}66%{transform:translate(-50px,40px) scale(.92)}}
+.grid-fx{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.05) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%)}
+.coins{position:fixed;inset:0;z-index:1;pointer-events:none}
+.coin{position:absolute;display:grid;place-items:center;border-radius:50%;
+  font-family:var(--font-d);font-weight:900;color:#04121c;
+  box-shadow:0 0 26px rgba(0,212,255,.35),inset 0 -6px 14px rgba(0,0,0,.35);
+  animation:float-coin linear infinite;opacity:.5}
+@keyframes float-coin{
+  0%{transform:translateY(110vh) rotate(0deg) scale(.85);opacity:0}
+  10%{opacity:.55}
+  90%{opacity:.45}
+  100%{transform:translateY(-20vh) rotate(360deg) scale(1.05);opacity:0}
+}
 
-        /* =========================================
-           3. BACKGROUND PARTICLES & FLOATING COINS
-           ========================================= */
-        .bg-particles {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
-            background: radial-gradient(circle at 50% 50%, #0f172a 0%, var(--bg-dark) 100%);
-        }
-        .floating-coin {
-            position: absolute; border-radius: 50%; opacity: 0.15;
-            animation: floatCoin 15s infinite ease-in-out;
-        }
-        .coin-1 { width: 80px; height: 80px; background: var(--neon-blue); top: 10%; left: 10%; animation-delay: 0s; box-shadow: 0 0 50px var(--neon-blue);}
-        .coin-2 { width: 120px; height: 120px; background: var(--neon-purple); top: 60%; right: 10%; animation-delay: -5s; box-shadow: 0 0 50px var(--neon-purple);}
-        .coin-3 { width: 60px; height: 60px; background: var(--crypto-green); bottom: 20%; left: 30%; animation-delay: -10s; box-shadow: 0 0 50px var(--crypto-green);}
-        
-        @keyframes floatCoin {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-40px) rotate(180deg); }
-        }
+/* ============================================================
+   3. PRELOADER
+============================================================ */
+#preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);
+  display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pl-wrap{text-align:center}
+.pl-hex{width:86px;height:86px;margin:0 auto 22px;position:relative;animation:spin 2.4s linear infinite}
+.pl-hex i{position:absolute;inset:0;border:2px solid transparent;border-top-color:var(--blue);
+  border-radius:50%;box-shadow:var(--glow-blue)}
+.pl-hex i:nth-child(2){inset:12px;border-top-color:var(--green);animation:spin 1.6s linear reverse infinite}
+.pl-hex i:nth-child(3){inset:24px;border-top-color:var(--purple);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pl-txt{font-family:var(--font-d);letter-spacing:5px;font-size:14px;color:var(--blue);text-shadow:var(--glow-blue)}
+.pl-bar{width:200px;height:3px;background:var(--panel-2);border-radius:3px;margin:16px auto 0;overflow:hidden}
+.pl-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green),var(--purple));
+  box-shadow:var(--glow-blue);animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
 
-        /* =========================================
-           4. NAVBAR & TICKER
-           ========================================= */
-        .navbar {
-            position: fixed; top: 0; width: 100%; padding: 15px 5%;
-            background: rgba(5, 7, 15, 0.8); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass-border); z-index: 100;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .logo { font-size: 1.5rem; font-weight: bold; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
-        .nav-links { display: flex; gap: 20px; list-style: none; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
-        .nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-blue); }
+/* ============================================================
+   4. LAYOUT HELPERS
+============================================================ */
+.wrap{width:min(1240px,92vw);margin-inline:auto;position:relative;z-index:2}
+section{position:relative;z-index:2}
+.sec{padding:84px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.eyebrow{font-family:var(--font-d);font-size:11px;letter-spacing:4px;color:var(--green);
+  text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--green);box-shadow:var(--glow-green)}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.18;letter-spacing:.5px}
+h2.title{font-size:clamp(24px,3.4vw,38px);margin-top:10px}
+.neon{color:#fff;text-shadow:0 0 8px rgba(0,212,255,.9),0 0 24px rgba(0,212,255,.55),0 0 48px rgba(168,85,247,.4);
+  animation:neon-pulse 3.4s ease-in-out infinite}
+html[data-theme="light"] .neon{color:var(--txt);text-shadow:0 0 12px rgba(0,119,255,.35)}
+@keyframes neon-pulse{0%,100%{opacity:1}50%{opacity:.86;text-shadow:0 0 14px rgba(0,212,255,1),0 0 40px rgba(168,85,247,.6)}}
+.grad{background:linear-gradient(100deg,var(--blue),var(--green) 45%,var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 
-        .crypto-ticker {
-            margin-top: 70px; background: rgba(0,0,0,0.5); padding: 10px 0;
-            border-bottom: 1px solid var(--glass-border); overflow: hidden; white-space: nowrap;
-        }
-        .ticker-content {
-            display: inline-block; animation: tickerScroll 30s linear infinite;
-        }
-        .ticker-item { display: inline-block; margin-right: 40px; font-weight: 600; }
-        .ticker-item .green { color: var(--crypto-green); }
-        .ticker-item .red { color: #ff4d4d; }
-        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;border:1px solid var(--stroke);
+  background:var(--panel);cursor:pointer;font-weight:600;font-size:14px;position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .3s,border-color .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(100deg,var(--blue),var(--purple));border:none;color:#03121d;
+  box-shadow:0 0 22px rgba(0,212,255,.4)}
+.btn-primary:hover{box-shadow:0 0 38px rgba(0,212,255,.75),0 0 60px rgba(168,85,247,.4)}
+.btn-green{background:linear-gradient(100deg,var(--green),var(--blue));border:none;color:#03121d;box-shadow:var(--glow-green)}
+.btn-green:hover{box-shadow:0 0 34px rgba(0,255,157,.7)}
+.btn-ghost:hover{border-color:var(--blue);box-shadow:var(--glow-blue);color:var(--blue)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.btn:hover::after{animation:shine .8s ease}
+@keyframes shine{to{left:130%}}
 
-        /* =========================================
-           5. HERO SECTION
-           ========================================= */
-        .hero {
-            text-align: center; padding: 100px 20px;
-        }
-        .hero h1 {
-            font-size: 3.5rem; margin-bottom: 20px;
-            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: neonPulse 3s infinite alternate;
-        }
-        @keyframes neonPulse {
-            0% { filter: drop-shadow(0 0 5px var(--neon-blue)); }
-            100% { filter: drop-shadow(0 0 20px var(--neon-purple)); }
-        }
-        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; }
-        .glow-btn {
-            padding: 12px 30px; background: transparent; border: 2px solid var(--neon-blue);
-            color: var(--neon-blue); border-radius: 50px; font-size: 1rem; cursor: pointer;
-            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
-        }
-        .glow-btn:hover {
-            background: var(--neon-blue); color: var(--bg-dark);
-            box-shadow: 0 0 30px var(--neon-blue), 0 0 60px var(--neon-blue);
-        }
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;
+  text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid;font-family:var(--font-d)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.b-live{color:var(--green);border-color:rgba(0,255,157,.4);background:rgba(0,255,157,.09)}
+.b-live .dot{animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.25}}
+.b-soon{color:var(--warn);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.09)}
+.b-end{color:var(--muted);border-color:var(--stroke);background:var(--panel)}
+.b-hot{color:var(--pink);border-color:rgba(255,78,205,.4);background:rgba(255,78,205,.1)}
+.chip{font-size:11px;padding:4px 10px;border-radius:8px;background:var(--panel-2);border:1px solid var(--stroke);color:var(--muted)}
 
-        /* =========================================
-           6. AIRDROP DETAILS CARD (Glassmorphism)
-           ========================================= */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 2rem; margin: 60px 0 40px; color: var(--text-main); }
-        .section-title span { color: var(--crypto-green); text-shadow: 0 0 10px var(--crypto-green); }
+/* ============================================================
+   5. NAVBAR
+============================================================ */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:900;display:flex;align-items:center;
+  transition:height .35s,background .35s,box-shadow .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.stuck{height:60px;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(18px);border-bottom-color:var(--stroke);box-shadow:0 8px 34px rgba(0,0,0,.4)}
+.nav .wrap{display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:900;font-size:18px;letter-spacing:1px}
+.logo-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#04121c;font-size:17px;
+  box-shadow:var(--glow-blue);animation:mark 5s ease-in-out infinite}
+@keyframes mark{50%{transform:rotate(180deg);box-shadow:var(--glow-purple)}}
+.logo-mark span{animation:mark 5s ease-in-out infinite reverse}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:9px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted);
+  position:relative;transition:color .25s,background .25s}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;border-radius:2px;box-shadow:var(--glow-blue)}
+.nav-links a:hover,.nav-links a.active{color:var(--txt)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--stroke);
+  background:var(--panel);cursor:pointer;transition:.28s}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);box-shadow:var(--glow-blue);transform:translateY(-2px)}
+.burger{display:none}
+.mobile-menu{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);background:var(--bg2);z-index:950;
+  border-left:1px solid var(--stroke);padding:88px 22px 22px;transform:translateX(105%);
+  transition:transform .42s cubic-bezier(.6,.05,.2,1);display:flex;flex-direction:column;gap:6px}
+.mobile-menu.open{transform:translateX(0);box-shadow:-30px 0 70px rgba(0,0,0,.6)}
+.mobile-menu a{padding:14px;border-radius:12px;border:1px solid var(--stroke);background:var(--panel);font-weight:600}
+.mobile-menu a:hover{border-color:var(--blue);color:var(--blue)}
+.scrim{position:fixed;inset:0;background:rgba(2,5,14,.72);backdrop-filter:blur(4px);z-index:940;opacity:0;visibility:hidden;transition:.35s}
+.scrim.show{opacity:1;visibility:visible}
 
-        .airdrop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-        
-        .airdrop-card {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            border-radius: 20px; padding: 30px; backdrop-filter: blur(10px);
-            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
-            position: relative; overflow: hidden;
-        }
-        .airdrop-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(0,243,255,0.05), rgba(176,38,255,0.05));
-            opacity: 0; transition: 0.4s;
-        }
-        .airdrop-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--neon-blue);
-            box-shadow: 0 10px 40px rgba(0, 243, 255, 0.2);
-        }
-        .airdrop-card:hover::before { opacity: 1; }
+/* ============================================================
+   6. TICKER
+============================================================ */
+.ticker{position:fixed;top:var(--nav-h);left:0;right:0;z-index:880;height:38px;display:flex;align-items:center;
+  overflow:hidden;border-block:1px solid var(--stroke);
+  background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(12px);transition:top .35s}
+.nav.stuck ~ .ticker{top:60px}
+.ticker-track{display:flex;gap:34px;white-space:nowrap;animation:slide 38s linear infinite;padding-left:34px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;font-family:var(--font-d)}
+.tk b{color:var(--muted);font-weight:600}
+.up{color:var(--green)} .down{color:var(--danger)}
 
-        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; position: relative; z-index: 1; }
-        .project-logo { width: 50px; height: 50px; background: var(--neon-purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 0 15px var(--neon-purple);}
-        .project-name { font-size: 1.4rem; font-weight: bold; }
-        .status-badge { padding: 4px 12px; background: rgba(0, 255, 136, 0.1); color: var(--crypto-green); border: 1px solid var(--crypto-green); border-radius: 20px; font-size: 0.8rem; margin-left: auto;}
+/* ============================================================
+   7. HERO
+============================================================ */
+.hero{min-height:100svh;display:grid;align-items:center;padding:calc(var(--nav-h) + 90px) 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,5.6vw,62px);font-weight:900;margin:16px 0 18px}
+.hero p.lead{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0}
+.hero-search{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--stroke);max-width:520px;backdrop-filter:blur(12px);transition:.3s}
+.hero-search:focus-within{border-color:var(--blue);box-shadow:var(--glow-blue)}
+.hero-search input{flex:1;background:none;border:none;outline:none;padding:10px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat{padding:16px;border-radius:14px;text-align:center;background:var(--panel);border:1px solid var(--stroke)}
+.stat b{display:block;font-family:var(--font-d);font-size:clamp(18px,2.4vw,26px);color:var(--blue);text-shadow:var(--glow-blue)}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+/* hero orb */
+.orb-box{position:relative;height:420px;display:grid;place-items:center}
+.orb{width:270px;height:270px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 28%,rgba(0,212,255,.9),rgba(168,85,247,.55) 45%,transparent 70%);
+  box-shadow:0 0 90px rgba(0,212,255,.45),inset 0 0 70px rgba(168,85,247,.5);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-24px)}}
+.ring{position:absolute;border:1px dashed var(--stroke);border-radius:50%;animation:spin 22s linear infinite}
+.ring.r1{width:340px;height:340px}
+.ring.r2{width:410px;height:410px;animation-duration:34s;animation-direction:reverse;border-color:rgba(0,255,157,.25)}
+.ring i{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;font-family:var(--font-d);color:#04121c;
+  background:var(--green);box-shadow:var(--glow-green)}
+.ring.r2 i{background:var(--purple);box-shadow:var(--glow-purple);color:#fff}
+.orb-tag{position:absolute;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:600;
+  background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(10px);animation:bob 5s ease-in-out infinite}
+.orb-tag.t1{top:8%;left:0;color:var(--green);box-shadow:var(--glow-green)}
+.orb-tag.t2{bottom:12%;right:0;color:var(--blue);box-shadow:var(--glow-blue);animation-delay:-2s}
 
-        .card-details { position: relative; z-index: 1; }
-        .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
-        .detail-label { color: var(--text-muted); }
-        .detail-value { font-weight: 600; color: var(--neon-blue); }
+/* ============================================================
+   8. AIRDROP CARDS
+============================================================ */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.drop{padding:22px;position:relative;overflow:hidden;cursor:pointer;
+  transition:transform .38s cubic-bezier(.2,.7,.3,1),box-shadow .38s,border-color .38s}
+.drop::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(0,212,255,.16),transparent 60%)}
+.drop:hover{transform:translateY(-12px);border-color:rgba(0,212,255,.55);
+  box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 34px rgba(0,212,255,.28)}
+.drop:hover::before{opacity:1}
+.drop-top{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.plogo{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-family:var(--font-d);
+  font-weight:900;font-size:19px;color:#04121c;flex:none;transition:transform .4s}
+.drop:hover .plogo{transform:rotate(-8deg) scale(1.08)}
+.drop h3{font-size:16px}
+.drop .sub{font-size:12px;color:var(--muted)}
+.drop p.desc{font-size:13.5px;color:var(--muted);margin:6px 0 16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;border-block:1px solid var(--stroke)}
+.meta div span{display:block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.meta div b{font-family:var(--font-d);font-size:14px;color:var(--green)}
+.meta div b.blue{color:var(--blue)}
+.drop-foot{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.progress{height:5px;border-radius:5px;background:var(--panel-2);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--green));
+  box-shadow:var(--glow-green);width:0;transition:width 1.2s ease}
 
-        .social-links { display: flex; gap: 15px; margin-top: 20px; }
-        .social-links a { color: var(--text-muted); text-decoration: none; transition: 0.3s; font-size: 0.9rem;}
-        .social-links a:hover { color: var(--neon-purple); text-shadow: 0 0 5px var(--neon-purple);}
+/* ============================================================
+   9. BLOG / SIDEBAR
+============================================================ */
+.layout{display:grid;grid-template-columns:1fr 330px;gap:34px;align-items:start}
+.post{display:flex;gap:16px;padding:16px;transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer}
+.post:hover{transform:translateX(8px);border-color:rgba(168,85,247,.5);box-shadow:0 0 28px rgba(168,85,247,.22)}
+.thumb{width:120px;height:92px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(135deg,rgba(0,212,255,.22),rgba(168,85,247,.22));border:1px solid var(--stroke)}
+.post h4{font-size:15px;margin-bottom:6px;font-family:var(--font-b);font-weight:700}
+.post .pm{font-size:11.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.side{position:sticky;top:120px;display:grid;gap:20px}
+.widget{padding:20px}
+.widget h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;color:var(--blue)}
+.pop{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--stroke);cursor:pointer}
+.pop:last-child{border:none}
+.pop:hover h5{color:var(--green)}
+.pop .n{font-family:var(--font-d);font-size:20px;color:var(--stroke);width:28px;flex:none;transition:.3s}
+.pop:hover .n{color:var(--green);text-shadow:var(--glow-green)}
+.pop h5{font-size:13px;font-weight:600;font-family:var(--font-b);transition:.3s}
+.pop small{color:var(--muted);font-size:11px}
+.mini{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--stroke);cursor:pointer}
+.mini:last-child{border:none}
+.mini:hover{color:var(--blue)}
+.mini .plogo{width:34px;height:34px;font-size:13px;border-radius:10px}
+.mini b{font-size:13px;flex:1}
 
-        .risk-warning {
-            margin-top: 20px; padding: 10px; background: rgba(255, 77, 77, 0.1);
-            border-left: 3px solid #ff4d4d; font-size: 0.85rem; color: #ff9999; border-radius: 5px;
-        }
+/* newsletter */
+.news-box{padding:44px;text-align:center;position:relative;overflow:hidden}
+.news-box::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:1px;
+  background:linear-gradient(120deg,var(--blue),var(--purple),var(--green));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:hue 6s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.news-form{display:flex;gap:10px;max-width:480px;margin:22px auto 0;flex-wrap:wrap}
+.news-form input{flex:1;min-width:200px;padding:14px 16px;border-radius:12px;background:var(--panel-2);
+  border:1px solid var(--stroke);outline:none;transition:.3s}
+.news-form input:focus{border-color:var(--green);box-shadow:var(--glow-green)}
 
-        /* =========================================
-           7. FOOTER
-           ========================================= */
-        footer {
-            margin-top: 100px; padding: 60px 5% 30px;
-            background: rgba(0,0,0,0.5); border-top: 1px solid var(--glass-border);
-        }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
-        .footer-col h4 { color: var(--neon-blue); margin-bottom: 15px; }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
-        .footer-col ul li a:hover { color: var(--crypto-green); padding-left: 5px; }
-        .copyright { text-align: center; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 20px; font-size: 0.9rem;}
+/* ============================================================
+   10. DETAIL PAGE
+============================================================ */
+.view{animation:fade-up .55s ease}
+@keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.detail-hero{padding:calc(var(--nav-h) + 80px) 0 30px}
+.dh{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.dh .plogo{width:82px;height:82px;font-size:32px;border-radius:22px}
+.dh h1{font-size:clamp(24px,4vw,40px)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}
+.info{padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--stroke)}
+.info span{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.info b{font-family:var(--font-d);font-size:14px;word-break:break-word}
+.panel{padding:26px;margin-bottom:20px}
+.panel h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.panel h3::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--blue),var(--purple));box-shadow:var(--glow-blue)}
+.list{list-style:none;display:grid;gap:10px}
+.list li{display:flex;gap:11px;font-size:14px;color:var(--muted);align-items:flex-start}
+.list li::before{content:"◈";color:var(--green);flex:none;text-shadow:var(--glow-green)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:13px;background:var(--panel-2);
+  border:1px solid var(--stroke);transition:.3s}
+.step:hover{border-color:var(--blue);transform:translateX(6px);box-shadow:var(--glow-blue)}
+.step .num{counter-increment:s;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-family:var(--font-d);font-size:13px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#04121c}
+.step .num::before{content:counter(s)}
+.step p{font-size:14px}
+.risk{padding:20px;border-radius:14px;border:1px solid rgba(255,92,114,.4);background:rgba(255,92,114,.08)}
+.risk h3::before{background:var(--danger);box-shadow:0 0 14px rgba(255,92,114,.6)}
+.risk p{font-size:13.5px;color:var(--muted)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.countdown{display:flex;gap:10px}
+.cd{min-width:62px;padding:10px;border-radius:12px;text-align:center;background:var(--panel-2);border:1px solid var(--stroke)}
+.cd b{display:block;font-family:var(--font-d);font-size:20px;color:var(--green);text-shadow:var(--glow-green)}
+.cd span{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-bottom:20px;cursor:pointer}
+.back:hover{color:var(--blue)}
 
-        /* Scroll Reveal Initial State */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+/* ============================================================
+   11. SEARCH OVERLAY / MODAL / TOAST / COOKIE
+============================================================ */
+.search-ov{position:fixed;inset:0;z-index:960;background:rgba(3,6,16,.86);backdrop-filter:blur(10px);
+  display:grid;align-items:start;justify-items:center;padding:14vh 20px 20px;opacity:0;visibility:hidden;transition:.3s}
+.search-ov.open{opacity:1;visibility:visible}
+.search-panel{width:min(700px,100%);transform:translateY(-20px);transition:.4s;overflow:hidden}
+.search-ov.open .search-panel{transform:none}
+.search-in{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--stroke)}
+.search-in input{flex:1;background:none;border:none;outline:none;font-size:17px}
+.results{max-height:52vh;overflow:auto;padding:10px}
+.res{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;cursor:pointer;transition:.25s}
+.res:hover{background:var(--panel-2);transform:translateX(5px)}
+.res .plogo{width:38px;height:38px;font-size:14px;border-radius:11px}
+.res b{font-size:14px;display:block}
+.res small{color:var(--muted);font-size:11.5px}
+.empty{padding:34px;text-align:center;color:var(--muted);font-size:14px}
+.kbd{font-size:10px;padding:3px 7px;border-radius:6px;border:1px solid var(--stroke);background:var(--panel-2);color:var(--muted)}
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links { display: none; } /* Can add a hamburger menu later */
-            .airdrop-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+.modal{position:fixed;inset:0;z-index:970;display:grid;place-items:center;padding:20px;
+  background:rgba(3,6,16,.85);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{width:min(760px,100%);max-height:82vh;overflow:auto;padding:32px;transform:scale(.94);transition:.35s}
+.modal.open .modal-box{transform:none}
+.modal-box h2{font-size:22px;margin-bottom:6px}
+.modal-box h4{margin:20px 0 8px;font-size:14px;color:var(--blue)}
+.modal-box p,.modal-box li{font-size:14px;color:var(--muted);margin-bottom:10px}
+.modal-box ul{padding-left:20px}
+.close-x{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:10px;border:1px solid var(--stroke);
+  background:var(--panel-2);cursor:pointer}
+.close-x:hover{color:var(--danger);border-color:var(--danger)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);letter-spacing:.5px}
+.field input,.field textarea,.field select{padding:12px 14px;border-radius:11px;background:var(--panel-2);
+  border:1px solid var(--stroke);outline:none;transition:.3s;width:100%}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:var(--glow-blue)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);z-index:990;padding:14px 22px;
+  border-radius:13px;background:var(--bg3);border:1px solid var(--green);box-shadow:var(--glow-green);
+  font-size:14px;font-weight:600;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.toast.show{transform:translate(-50%,0)}
+.cookie{position:fixed;bottom:18px;left:18px;right:18px;max-width:520px;z-index:930;padding:18px;
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;transform:translateY(160%);transition:.6s}
+.cookie.show{transform:none}
+.cookie p{font-size:12.5px;color:var(--muted);flex:1;min-width:200px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:920;width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;cursor:pointer;border:1px solid var(--stroke);background:var(--panel);
+  backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.35s}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{color:var(--blue);box-shadow:var(--glow-blue);transform:translateY(-4px)}
+
+/* ============================================================
+   12. FOOTER
+============================================================ */
+footer{margin-top:60px;padding:60px 0 26px;border-top:1px solid var(--stroke);
+  background:linear-gradient(180deg,transparent,var(--bg2));position:relative;z-index:2}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+.f-grid h5{font-family:var(--font-d);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;color:var(--blue)}
+.f-grid ul{list-style:none;display:grid;gap:9px}
+.f-grid a{font-size:13.5px;color:var(--muted);transition:.25s;display:inline-block}
+.f-grid a:hover{color:var(--green);transform:translateX(5px);text-shadow:var(--glow-green)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--stroke);
+  background:var(--panel);transition:.3s}
+.socials a:hover{transform:translateY(-4px) rotate(6deg);border-color:var(--blue);color:var(--blue);box-shadow:var(--glow-blue)}
+.f-bot{margin-top:40px;padding-top:20px;border-top:1px solid var(--stroke);display:flex;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+
+/* ============================================================
+   13. SCROLL REVEAL + RESPONSIVE
+============================================================ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}.orb-box{height:320px;order:-1}
+  .orb{width:200px;height:200px}.ring.r1{width:260px;height:260px}.ring.r2{width:320px;height:320px}
+  .g3{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{position:static}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav-links{display:none}.burger{display:grid}
+  .sec{padding:60px 0}.g3,.g2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .post{flex-direction:column}.thumb{width:100%;height:150px}
+  .f-grid{grid-template-columns:1fr}.news-box{padding:28px 20px}
+  .dh .plogo{width:64px;height:64px;font-size:24px}
+  .hero{padding-top:calc(var(--nav-h) + 70px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 
-    <!-- Loading Animation -->
-    <div id="loader"><div class="loader-spinner"></div></div>
+<!-- ============ PRELOADER ============ -->
+<div id="preloader">
+  <div class="pl-wrap">
+    <div class="pl-hex"><i></i><i></i><i></i></div>
+    <div class="pl-txt">INITIALIZING CHAIN</div>
+    <div class="pl-bar"><span></span></div>
+  </div>
+</div>
 
-    <!-- Background Particles & Floating Coins -->
-    <div class="bg-particles">
-        <div class="floating-coin coin-1"></div>
-        <div class="floating-coin coin-2"></div>
-        <div class="floating-coin coin-3"></div>
-    </div>
+<!-- ============ BACKGROUND ============ -->
+<canvas id="net"></canvas>
+<div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-fx"></div>
+<div class="coins" id="coins"></div>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">CryptoAirdrop</div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Airdrops</a></li>
-            <li><a href="#">Trending</a></li>
-            <li><a href="#">Submit</a></li>
-        </ul>
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#/" class="logo"><span class="logo-mark"><span>⬡</span></span> Crypto<span class="grad">DropX</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" class="active">Home</a>
+      <a href="#airdrops">Airdrops</a>
+      <a href="#news">News</a>
+      <a href="#trending">Trending</a>
+      <a href="#" data-page="about">About</a>
+      <a href="#" data-page="contact">Contact</a>
     </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="searchBtn" title="Search (Ctrl+K)" aria-label="Search">🔍</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <button class="btn btn-primary" data-page="submit" style="padding:10px 18px">Submit Airdrop</button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
 
-    <!-- Scrolling Crypto Ticker -->
-    <div class="crypto-ticker">
-        <div class="ticker-content">
-            <span class="ticker-item">BTC/USD $68,450 <span class="green">+2.4%</span></span>
-            <span class="ticker-item">ETH/USD $3,820 <span class="green">+1.8%</span></span>
-            <span class="ticker-item">SOL/USD $145 <span class="red">-0.5%</span></span>
-            <span class="ticker-item">BNB/USD $610 <span class="green">+3.1%</span></span>
-            <span class="ticker-item">XRP/USD $0.62 <span class="green">+0.9%</span></span>
-            <!-- Duplicate for seamless loop -->
-            <span class="ticker-item">BTC/USD $68,450 <span class="green">+2.4%</span></span>
-            <span class="ticker-item">ETH/USD $3,820 <span class="green">+1.8%</span></span>
-            <span class="ticker-item">SOL/USD $145 <span class="red">-0.5%</span></span>
+<!-- ============ TICKER ============ -->
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="mobile-menu" id="mobileMenu">
+  <a href="#/">🏠 Home</a><a href="#airdrops">🪂 Airdrops</a><a href="#news">📰 News</a>
+  <a href="#trending">🔥 Trending</a><a href="#" data-page="about">ℹ️ About Us</a>
+  <a href="#" data-page="contact">✉️ Contact</a><a href="#" data-page="submit">🚀 Submit an Airdrop</a>
+</aside>
+
+<main id="app">
+<!-- ============================================================
+     HOME VIEW
+============================================================ -->
+<div id="view-home" class="view">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Next-Gen Airdrop Intelligence</div>
+        <h1><span class="neon">Discover</span> <span class="grad">Crypto Airdrops</span><br>Before The Crowd.</h1>
+        <p class="lead">Track verified airdrops, testnet quests and DeFi rewards across 40+ chains. Real-time status, eligibility guides and risk scores — all in one futuristic hub.</p>
+        <div class="hero-cta">
+          <a href="#airdrops" class="btn btn-primary">🪂 Explore Airdrops</a>
+          <a href="#trending" class="btn btn-ghost">🔥 Trending Now</a>
         </div>
+        <div class="hero-search">
+          <span>🔍</span>
+          <input type="search" id="heroSearch" placeholder="Search project, chain or tag…" aria-label="Search airdrops">
+          <button class="btn btn-green" id="heroSearchBtn" style="padding:10px 18px">Search</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b data-count="1284">0</b><span>Airdrops</span></div>
+          <div class="stat"><b data-count="96">0</b><span>Live Now</span></div>
+          <div class="stat"><b data-count="42">0</b><span>Chains</span></div>
+          <div class="stat"><b data-count="310" data-suffix="K+">0</b><span>Users</span></div>
+        </div>
+      </div>
+      <div class="orb-box">
+        <div class="ring r1"><i>Ξ</i></div>
+        <div class="ring r2"><i>₿</i></div>
+        <div class="orb"></div>
+        <div class="orb-tag t1">⚡ +$2.4M rewards claimed</div>
+        <div class="orb-tag t2">🛡️ 100% scam-checked</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="sec" id="trending">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">Hot Right Now</div><h2 class="title">🔥 Trending <span class="grad">Airdrops</span></h2></div>
+        <a href="#airdrops" class="btn btn-ghost">View all →</a>
+      </div>
+      <div class="grid g3" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ALL AIRDROPS -->
+  <section class="sec" id="airdrops">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">Verified Listings</div><h2 class="title">Latest <span class="grad">Airdrops</span></h2></div>
+        <div class="tags" id="filters"></div>
+      </div>
+      <div class="grid g3" id="dropGrid"></div>
+      <div class="empty" id="noDrops" hidden>No airdrops match this filter.</div>
+    </div>
+  </section>
+
+  <!-- NEWS + SIDEBAR -->
+  <section class="sec" id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">Blockchain Intel</div><h2 class="title">Latest <span class="grad">Posts</span></h2></div>
+      </div>
+      <div class="layout">
+        <div class="grid" id="postGrid"></div>
+        <aside class="side">
+          <div class="card widget reveal">
+            <h4>📈 Popular Articles</h4>
+            <div id="popular"></div>
+          </div>
+          <div class="card widget reveal">
+            <h4>🚀 Ending Soon</h4>
+            <div id="endingSoon"></div>
+          </div>
+          <div class="card widget reveal" style="text-align:center">
+            <h4>📢 Advertise With Us</h4>
+            <p class="muted" style="font-size:13px">Reach 310K+ crypto natives monthly. Banner, sponsored post & newsletter slots.</p>
+            <button class="btn btn-green" data-page="advertise" style="margin-top:14px;width:100%;justify-content:center">Get Media Kit</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="card news-box reveal">
+        <div class="eyebrow" style="justify-content:center">Never Miss A Drop</div>
+        <h2 class="title">Join The <span class="grad">Alpha Newsletter</span></h2>
+        <p class="muted" style="max-width:520px;margin:12px auto 0;font-size:14.5px">Weekly hand-picked airdrops, testnet guides and early alpha. No spam — unsubscribe anytime.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" id="newsEmail" placeholder="your@email.com" required aria-label="Email">
+          <button class="btn btn-primary" type="submit">Subscribe ⚡</button>
+        </form>
+        <p class="muted" style="font-size:11.5px;margin-top:14px">🔒 We respect your privacy. Read our <a href="#" data-page="privacy" style="color:var(--blue)">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     AIRDROP DETAIL VIEW (rendered by JS)
+============================================================ -->
+<div id="view-detail" class="view" hidden></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#/" class="logo"><span class="logo-mark"><span>⬡</span></span> Crypto<span class="grad">DropX</span></a>
+        <p class="muted" style="font-size:13.5px;margin-top:14px;max-width:320px">The futuristic hub for verified crypto airdrops, testnet rewards and blockchain intelligence. Built for hunters, by hunters.</p>
+        <div class="socials">
+          <a href="#" aria-label="X" title="X (Twitter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg></a>
+          <a href="#" aria-label="Telegram" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.3-.1-.5-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5l20-7.7c.9-.3 1.6.2 1.3 1.9Z"/></svg></a>
+          <a href="#" aria-label="Discord" title="Discord"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4.5A17 17 0 0 0 15.7 3l-.3.5a13 13 0 0 1 3.7 1.7 12.6 12.6 0 0 0-11 0A13 13 0 0 1 11.8 3.5L11.5 3A17 17 0 0 0 7.2 4.5C4.3 8.8 3.5 13 3.9 17.1A17 17 0 0 0 9.2 20l.7-1a11 11 0 0 1-1.8-.9l.4-.3a12.3 12.3 0 0 0 10.4 0l.4.3c-.6.4-1.2.7-1.8.9l.7 1a17 17 0 0 0 5.3-2.9c.5-4.8-.8-9-3.5-12.6ZM9.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg></a>
+          <a href="#" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Platform</h5><ul>
+        <li><a href="#airdrops">All Airdrops</a></li><li><a href="#trending">Trending</a></li>
+        <li><a href="#news">Latest Posts</a></li><li><a href="#" data-page="submit">Submit an Airdrop</a></li>
+        <li><a href="#" data-page="advertise">Advertise With Us</a></li></ul></div>
+      <div><h5>Company</h5><ul>
+        <li><a href="#" data-page="about">About Us</a></li><li><a href="#" data-page="contact">Contact Us</a></li>
+        <li><a href="#" data-page="advertise">Partnerships</a></li><li><a href="#" data-page="submit">List Project</a></li></ul></div>
+      <div><h5>Legal</h5><ul>
+        <li><a href="#" data-page="privacy">Privacy Policy</a></li><li><a href="#" data-page="terms">Terms &amp; Conditions</a></li>
+        <li><a href="#" data-page="disclaimer">Disclaimer</a></li><li><a href="#" data-page="cookie">Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© <span id="year"></span> CryptoDropX. All rights reserved.</span>
+      <span>⚠️ Not financial advice. Always DYOR. Prices shown are demo data.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-ov" id="searchOv">
+  <div class="card search-panel">
+    <div class="search-in">
+      <span>🔍</span><input type="search" id="searchInput" placeholder="Search airdrops, articles, chains…" aria-label="Search">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal"><div class="card modal-box" id="modalBox"></div></div>
+
+<!-- ============ MISC ============ -->
+<div class="toast" id="toast"></div>
+<div class="card cookie" id="cookie">
+  <p>🍪 We use cookies to improve your experience and analyse traffic. See our <a href="#" data-page="cookie" style="color:var(--blue)">Cookie Policy</a>.</p>
+  <button class="btn btn-green" id="cookieOk" style="padding:9px 16px">Accept</button>
+  <button class="btn btn-ghost" id="cookieNo" style="padding:9px 16px">Decline</button>
+</div>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ============================================================
+   DATA  —  replace with your API / CMS (demo projects)
+============================================================ */
+const AIRDROPS = [
+  {
+    slug:"nexchain", name:"NexChain", symbol:"NEX", color:"linear-gradient(135deg,#00d4ff,#0066ff)",
+    chain:"Ethereum", tags:["Testnet","DeFi","Layer 2"], status:"Live", hot:true,
+    reward:"500 NEX", rewardUsd:"≈ $180", pool:"5,000,000 NEX", winners:"25,000 wallets",
+    participants:78, difficulty:"Easy", kyc:"No KYC",
+    desc:"NexChain is a zk-rollup Layer 2 delivering sub-cent gas fees. Bridge assets and complete testnet quests to qualify for the genesis airdrop.",
+    eligibility:["Wallet aged 30+ days (MetaMask / Rabby)","Bridge ≥ 0.01 ETH Sepolia to NexChain testnet","Complete 5 testnet swaps + 1 NFT mint","Join Discord and claim the Hunter role","Hold a NexChain Galxe OAT"],
+    start:"2026-11-10", end:"2026-12-28",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Create a fresh EVM wallet and add the NexChain testnet RPC.","Claim Sepolia ETH from a public faucet.","Bridge 0.01 ETH via the official NexChain bridge.","Run 5 swaps and mint the genesis NFT on the testnet dApp.","Connect X + Discord on Galxe and claim the OAT.","Submit your wallet in the quest dashboard and wait for the snapshot."],
+    risk:"Never share your seed phrase. Only use links from the official X account. Testnet airdrops are speculative — token value is not guaranteed."
+  },
+  {
+    slug:"orbitfi", name:"OrbitFi", symbol:"ORB", color:"linear-gradient(135deg,#00ff9d,#00b3ff)",
+    chain:"Solana", tags:["DeFi","Staking","Mainnet"], status:"Live", hot:true,
+    reward:"1,200 ORB", rewardUsd:"≈ $340", pool:"12,000,000 ORB", winners:"40,000 wallets",
+    participants:64, difficulty:"Medium", kyc:"No KYC",
+    desc:"OrbitFi is a Solana-based liquid staking protocol. Stake SOL and provide liquidity to earn points convertible into ORB tokens.",
+    eligibility:["Solana wallet (Phantom / Solflare)","Stake ≥ 0.5 SOL for 14 days","Provide LP in the ORB/SOL pool","Reach 500 Orbit points","Refer at least 1 active user"],
+    start:"2026-10-20", end:"2027-01-15",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Install Phantom and fund it with SOL.","Connect to the OrbitFi app and stake 0.5+ SOL.","Add liquidity to the ORB/SOL pool.","Complete daily check-ins to boost your points multiplier.","Track your rank on the leaderboard before the snapshot."],
+    risk:"Mainnet interaction involves real funds. Smart-contract risk and impermanent loss apply. Never invest more than you can afford to lose."
+  },
+  {
+    slug:"zkwave", name:"zkWave", symbol:"ZWV", color:"linear-gradient(135deg,#a855f7,#ff4ecd)",
+    chain:"Base", tags:["zkSync","NFT","Quest"], status:"Upcoming", hot:true,
+    reward:"TBA", rewardUsd:"Est. $50–$500", pool:"8,000,000 ZWV", winners:"TBA",
+    participants:22, difficulty:"Easy", kyc:"No KYC",
+    desc:"zkWave is a privacy-focused identity layer on Base. Early quest participants get a guaranteed allocation in the season-1 drop.",
+    eligibility:["Base wallet with 3+ prior transactions","Follow zkWave on X and join Telegram","Mint the free Early Wave pass","Complete 3 social quests"],
+    start:"2026-12-12", end:"2027-02-01",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Whitelist your wallet on the zkWave quest page.","Mint the Early Wave pass (gas only).","Complete the social quest bundle.","Invite friends to increase your allocation tier."],
+    risk:"Upcoming campaigns may change rules or cancel. Verify the contract address before minting anything."
+  },
+  {
+    slug:"metavault", name:"MetaVault", symbol:"MVT", color:"linear-gradient(135deg,#ffb020,#ff5c72)",
+    chain:"BNB Chain", tags:["GameFi","Social","KYC"], status:"Live", hot:false,
+    reward:"300 MVT", rewardUsd:"≈ $75", pool:"3,000,000 MVT", winners:"15,000 wallets",
+    participants:91, difficulty:"Easy", kyc:"Light KYC",
+    desc:"MetaVault is a GameFi savings vault on BNB Chain. Play daily missions and lock assets to earn MVT rewards.",
+    eligibility:["BNB Chain wallet","Complete light KYC (email + selfie)","Finish 7 daily missions","Join Telegram & X"],
+    start:"2026-09-01", end:"2026-12-20",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Register with email and verify your account.","Connect your BNB wallet.","Complete 7 daily missions in the vault game.","Claim MVT from the rewards tab."],
+    risk:"KYC means sharing personal data. Read the project's privacy policy before submitting documents."
+  },
+  {
+    slug:"solstream", name:"SolStream", symbol:"STR", color:"linear-gradient(135deg,#00d4ff,#a855f7)",
+    chain:"Solana", tags:["Social","Testnet"], status:"Live", hot:false,
+    reward:"800 STR", rewardUsd:"≈ $120", pool:"6,000,000 STR", winners:"30,000 wallets",
+    participants:47, difficulty:"Easy", kyc:"No KYC",
+    desc:"SolStream is a decentralised live-streaming network. Run a test node or watch streams to farm bandwidth points.",
+    eligibility:["Solana wallet","Watch 30 minutes of testnet streams","Or run a light node for 48 hours","Join Discord"],
+    start:"2026-11-01", end:"2027-01-05",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Sign up on the SolStream testnet portal.","Connect your Solana wallet.","Stream content or run the light node client.","Check your bandwidth points daily."],
+    risk:"Downloading node software carries security risk. Use a sandboxed machine or VM where possible."
+  },
+  {
+    slug:"bytelayer", name:"ByteLayer", symbol:"BYT", color:"linear-gradient(135deg,#8fa1c4,#00d4ff)",
+    chain:"Arbitrum", tags:["Layer 2","Bridge"], status:"Ended", hot:false,
+    reward:"250 BYT", rewardUsd:"≈ $40", pool:"2,500,000 BYT", winners:"12,000 wallets",
+    participants:100, difficulty:"Medium", kyc:"No KYC",
+    desc:"ByteLayer's season-1 bridge campaign has ended. Snapshot taken — claims are open for eligible wallets.",
+    eligibility:["Bridged ≥ 0.05 ETH before the snapshot","3+ distinct contract interactions","Wallet not flagged as sybil"],
+    start:"2026-06-01", end:"2026-10-30",
+    links:{web:"https://example.com",tg:"https://t.me/example",x:"https://x.com/example"},
+    steps:["Open the official claim page.","Connect the eligible wallet.","Check your allocation.","Claim before the deadline."],
+    risk:"Ended campaigns attract fake claim sites. Bookmark the official domain and never approve unlimited token spend."
+  }
+];
+
+const POSTS = [
+  {t:"Top 10 Testnet Airdrops To Farm In December 2026",c:"Airdrops",d:"Dec 01, 2026",r:"7 min",i:"🪂",x:"A curated list of zero-cost testnet campaigns with the highest expected value this month."},
+  {t:"How To Spot A Fake Airdrop Website In 30 Seconds",c:"Security",d:"Nov 28, 2026",r:"5 min",i:"🛡️",x:"Domain checks, contract verification and approval hygiene that keep your wallet safe."},
+  {t:"zk-Rollups Explained: Why L2 Airdrops Keep Printing",c:"Research",d:"Nov 24, 2026",r:"9 min",i:"⚡",x:"The economics behind L2 token distributions and how to position early."},
+  {t:"Solana DeFi Points Meta: Season 3 Strategy Guide",c:"DeFi",d:"Nov 20, 2026",r:"6 min",i:"◎",x:"Where liquidity is flowing and how points multipliers actually work."},
+  {t:"Wallet Hygiene 101: Burner Wallets & Revoke Tools",c:"Security",d:"Nov 15, 2026",r:"4 min",i:"🔐",x:"Set up a safe multi-wallet workflow before farming anything."},
+  {t:"Bitcoin L2 Airdrops: The Next Big Narrative?",c:"Research",d:"Nov 10, 2026",r:"8 min",i:"₿",x:"An overview of Bitcoin scaling projects and their reward programmes."}
+];
+
+const COINS_TICKER = [
+  {s:"BTC",p:97420,c:2.4},{s:"ETH",p:3512,c:1.8},{s:"SOL",p:214.6,c:-0.9},
+  {s:"BNB",p:712.3,c:0.6},{s:"TON",p:6.42,c:3.1},{s:"ARB",p:1.24,c:-2.2},
+  {s:"AVAX",p:44.18,c:1.2},{s:"MATIC",p:0.86,c:-1.4},{s:"OP",p:2.31,c:4.5},{s:"SUI",p:4.07,c:2.9}
+];
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const badge=s=>s==="Live"?'<span class="badge b-live"><i class="dot"></i>Live</span>'
+  :s==="Upcoming"?'<span class="badge b-soon"><i class="dot"></i>Upcoming</span>'
+  :'<span class="badge b-end">Ended</span>';
+const fdate=d=>new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const daysLeft=d=>Math.ceil((new Date(d)-new Date())/864e5);
+const toast=(m)=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3200)};
+
+/* ============================================================
+   PRELOADER
+============================================================ */
+window.addEventListener("load",()=>setTimeout(()=>{$("#preloader").classList.add("done");document.body.classList.remove("lock")},1300));
+document.body.classList.add("lock");
+
+/* ============================================================
+   THEME
+============================================================ */
+const themeBtn=$("#themeBtn");
+const setTheme=t=>{document.documentElement.dataset.theme=t;themeBtn.textContent=t==="dark"?"🌙":"☀️";localStorage.setItem("cdx-theme",t)};
+setTheme(localStorage.getItem("cdx-theme")||"dark");
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* ============================================================
+   BLOCKCHAIN PARTICLE NETWORK
+============================================================ */
+(function(){
+  const c=$("#net"),x=c.getContext("2d");let w,h,pts=[],raf,mouse={x:-999,y:-999};
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){const d=Math.min(devicePixelRatio||1,2);w=c.width=innerWidth*d;h=c.height=innerHeight*d;
+    c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";x.scale(d,d);
+    const n=Math.min(90,Math.floor(innerWidth/16));
+    pts=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.7}));}
+  size();addEventListener("resize",()=>{x.setTransform(1,0,0,1,0,0);size()});
+  addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  function draw(){
+    const cs=getComputedStyle(document.documentElement);
+    const dot=cs.getPropertyValue("--net-dot").trim(), line=cs.getPropertyValue("--net-line").trim();
+    x.clearRect(0,0,innerWidth,innerHeight);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>innerWidth)p.vx*=-1;
+      if(p.y<0||p.y>innerHeight)p.vy*=-1;
+      const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(dm<120){p.x+=(p.x-mouse.x)/dm*.6;p.y+=(p.y-mouse.y)/dm*.6}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=dot;x.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+        x.strokeStyle=`rgba(${line},${(1-d/130)*.28})`;x.lineWidth=.7;x.stroke();}
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  if(!reduce)draw();
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)cancelAnimationFrame(raf); else if(!reduce)draw();
+  });
+})();
+
+/* ============================================================
+   FLOATING COINS
+============================================================ */
+(function(){
+  const box=$("#coins");
+  const set=[["₿","#f7931a"],["Ξ","#627eea"],["◎","#14f195"],["✕","#00d4ff"],["Ⓑ","#f3ba2f"],["Ł","#345d9d"],["◆","#a855f7"],["₮","#26a17b"]];
+  const n=innerWidth<760?7:14;
+  for(let i=0;i<n;i++){
+    const [sym,col]=set[i%set.length],el=document.createElement("div");
+    const s=22+Math.random()*34;
+    el.className="coin";el.textContent=sym;
+    el.style.cssText=`width:${s}px;height:${s}px;font-size:${s*.55}px;left:${Math.random()*96}%;
+      background:radial-gradient(circle at 32% 28%,#fff6,${col});
+      animation-duration:${16+Math.random()*22}s;animation-delay:${-Math.random()*30}s`;
+    box.appendChild(el);
+  }
+})();
+
+/* ============================================================
+   TICKER
+============================================================ */
+(function(){
+  const t=$("#ticker");
+  const build=()=>COINS_TICKER.map(c=>
+    `<span class="tk"><b>${c.s}</b> $${c.p.toLocaleString()} <span class="${c.c>=0?"up":"down"}">${c.c>=0?"▲":"▼"}${Math.abs(c.c).toFixed(2)}%</span></span>`).join("");
+  t.innerHTML=build()+build();
+  setInterval(()=>{COINS_TICKER.forEach(c=>{const k=(Math.random()-.5)*.6;c.c=+(c.c+k).toFixed(2);c.p=+(c.p*(1+k/100)).toFixed(c.p<10?3:2)});
+    t.innerHTML=build()+build();},6000);
+})();
+
+/* ============================================================
+   RENDER: AIRDROP CARDS
+============================================================ */
+function dropCard(a){
+  const dl=daysLeft(a.end);
+  const time=a.status==="Ended"?"Ended":dl>0?`${dl} days left`:"Closing";
+  return `<article class="card drop reveal" data-slug="${a.slug}" tabindex="0">
+    <div class="drop-top">
+      <div class="plogo" style="background:${a.color}">${a.symbol[0]}</div>
+      <div style="flex:1;min-width:0">
+        <h3>${a.name} ${a.hot?'<span class="badge b-hot" style="vertical-align:middle">🔥</span>':""}</h3>
+        <div class="sub">${a.chain} • ${a.kyc}</div>
+      </div>
+      ${badge(a.status)}
+    </div>
+    <p class="desc">${a.desc}</p>
+    <div class="meta">
+      <div><span>Reward</span><b>${a.reward}</b></div>
+      <div><span>Ends In</span><b class="blue">${time}</b></div>
+    </div>
+    <div class="progress"><i data-w="${a.participants}"></i></div>
+    <div class="drop-foot">
+      <div class="tags">${a.tags.slice(0,2).map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+      <span style="font-size:12.5px;color:var(--blue);font-weight:600">Details →</span>
+    </div>
+  </article>`;
+}
+function paintDrops(){
+  $("#trendingGrid").innerHTML=AIRDROPS.filter(a=>a.hot).map(dropCard).join("");
+  $("#dropGrid").innerHTML=AIRDROPS.map(dropCard).join("");
+  const tags=["All",...new Set(AIRDROPS.flatMap(a=>a.tags))].slice(0,7);
+  $("#filters").innerHTML=tags.map((t,i)=>`<button class="chip f-btn" data-tag="${t}" style="cursor:pointer;${i===0?"border-color:var(--blue);color:var(--blue)":""}">${t}</button>`).join("");
+  bindCards();observeReveal();
+}
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest(".f-btn");if(!b)return;
+  $$(".f-btn").forEach(x=>{x.style.borderColor="";x.style.color=""});
+  b.style.borderColor="var(--blue)";b.style.color="var(--blue)";
+  const tag=b.dataset.tag;
+  const list=tag==="All"?AIRDROPS:AIRDROPS.filter(a=>a.tags.includes(tag));
+  $("#dropGrid").innerHTML=list.map(dropCard).join("");
+  $("#noDrops").hidden=list.length>0;
+  bindCards();observeReveal();
+});
+function bindCards(){
+  $$(".drop").forEach(c=>{
+    c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();
+      c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+    const go=()=>location.hash="#/airdrop/"+c.dataset.slug;
+    c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter")go()};
+  });
+}
+
+/* ============================================================
+   RENDER: POSTS / SIDEBAR
+============================================================ */
+function paintPosts(){
+  $("#postGrid").innerHTML=POSTS.map(p=>`<article class="card post reveal">
+    <div class="thumb">${p.i}</div>
+    <div><span class="chip">${p.c}</span>
+      <h4 style="margin-top:8px">${p.t}</h4>
+      <p class="muted" style="font-size:13px">${p.x}</p>
+      <div class="pm"><span>📅 ${p.d}</span><span>⏱ ${p.r} read</span></div>
+    </div></article>`).join("");
+  $("#popular").innerHTML=[...POSTS].slice(0,5).map((p,i)=>`<div class="pop">
+    <span class="n">0${i+1}</span><div><h5>${p.t}</h5><small>${p.d} • ${p.r}</small></div></div>`).join("");
+  $("#endingSoon").innerHTML=AIRDROPS.filter(a=>a.status!=="Ended").sort((a,b)=>new Date(a.end)-new Date(b.end)).slice(0,4)
+    .map(a=>`<div class="mini" data-slug="${a.slug}"><div class="plogo" style="background:${a.color}">${a.symbol[0]}</div>
+      <b>${a.name}</b><span style="font-size:11.5px;color:var(--green)">${daysLeft(a.end)}d</span></div>`).join("");
+  $$(".mini").forEach(m=>m.onclick=()=>location.hash="#/airdrop/"+m.dataset.slug);
+}
+
+/* ============================================================
+   AIRDROP DETAIL PAGE  (all required fields)
+============================================================ */
+function renderDetail(slug){
+  const a=AIRDROPS.find(x=>x.slug===slug);
+  if(!a){location.hash="#/";return}
+  document.title=`${a.name} Airdrop — ${a.reward} | CryptoDropX`;
+  $("#view-detail").innerHTML=`
+  <section class="detail-hero"><div class="wrap">
+    <div class="back" onclick="location.hash='#/'">← Back to all airdrops</div>
+    <div class="dh">
+      <div class="plogo" style="background:${a.color}">${a.symbol[0]}</div>
+      <div style="flex:1;min-width:220px">
+        <div class="eyebrow">${a.chain} • ${a.tags.join(" / ")}</div>
+        <h1 class="neon" style="margin:8px 0">${a.name} Airdrop</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          ${badge(a.status)} ${a.hot?'<span class="badge b-hot">🔥 Trending</span>':""}
+          <span class="chip">${a.difficulty}</span><span class="chip">${a.kyc}</span>
+        </div>
+      </div>
+      <div class="countdown" id="cd"></div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1 class="reveal">Discover the Future of Crypto Airdrops</h1>
-        <p class="reveal">Join the most trusted platform to find, track, and participate in exclusive cryptocurrency airdrops. Secure your free tokens today!</p>
-        <button class="glow-btn reveal">Explore Airdrops</button>
-    </section>
-
-    <!-- Airdrop Details Section -->
-    <div class="container">
-        <h2 class="section-title reveal">Trending <span>Airdrops</span></h2>
-        <div class="airdrop-grid">
-            
-            <!-- Airdrop Card 1 -->
-            <div class="airdrop-card reveal">
-                <div class="card-header">
-                    <div class="project-logo">N</div>
-                    <div>
-                        <div class="project-name">NexaChain</div>
-                        <small style="color: var(--text-muted);">Layer 2 Blockchain</small>
-                    </div>
-                    <span class="status-badge">Active</span>
-                </div>
-                <div class="card-details">
-                    <div class="detail-row"><span class="detail-label">Reward:</span><span class="detail-value">500 NEXA Tokens</span></div>
-                    <div class="detail-row"><span class="detail-label">Start Date:</span><span class="detail-value">Nov 20, 2026</span></div>
-                    <div class="detail-row"><span class="detail-label">End Date:</span><span class="detail-value">Dec 30, 2026</span></div>
-                    <div class="detail-row"><span class="detail-label">Eligibility:</span><span class="detail-value">All Regions</span></div>
-                    <div class="social-links">
-                        <a href="#">🌐 Website</a>
-                        <a href="#">✈️ Telegram</a>
-                        <a href="#">𝕏 Twitter</a>
-                    </div>
-                    <div class="risk-warning">⚠️ Risk Warning: Always do your own research (DYOR). Never share your private keys.</div>
-                </div>
-            </div>
-
-            <!-- Airdrop Card 2 -->
-            <div class="airdrop-card reveal">
-                <div class="card-header">
-                    <div class="project-logo" style="background: var(--crypto-green); box-shadow: 0 0 15px var(--crypto-green);">Q</div>
-                    <div>
-                        <div class="project-name">QuantumFi</div>
-                        <small style="color: var(--text-muted);">DeFi Protocol</small>
-                    </div>
-                    <span class="status-badge">Upcoming</span>
-                </div>
-                <div class="card-details">
-                    <div class="detail-row"><span class="detail-label">Reward:</span><span class="detail-value">1,000 QFI Tokens</span></div>
-                    <div class="detail-row"><span class="detail-label">Start Date:</span><span class="detail-value">Dec 05, 2026</span></div>
-                    <div class="detail-row"><span class="detail-label">End Date:</span><span class="detail-value">Jan 15, 2027</span></div>
-                    <div class="detail-row"><span class="detail-label">Eligibility:</span><span class="detail-value">Non-US Only</span></div>
-                    <div class="social-links">
-                        <a href="#">🌐 Website</a>
-                        <a href="#">✈️ Telegram</a>
-                        <a href="#">𝕏 Twitter</a>
-                    </div>
-                    <div class="risk-warning">⚠️ Risk Warning: Crypto investments are volatile. Participate at your own risk.</div>
-                </div>
-            </div>
-
-        </div>
+    <div class="info-grid">
+      <div class="info"><span>Reward / User</span><b style="color:var(--green)">${a.reward}</b></div>
+      <div class="info"><span>Est. Value</span><b>${a.rewardUsd}</b></div>
+      <div class="info"><span>Total Pool</span><b style="color:var(--blue)">${a.pool}</b></div>
+      <div class="info"><span>Winners</span><b>${a.winners}</b></div>
+      <div class="info"><span>Start Date</span><b>${fdate(a.start)}</b></div>
+      <div class="info"><span>End Date</span><b style="color:var(--warn)">${fdate(a.end)}</b></div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>About Us</h4>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">We are the leading platform for discovering and tracking legitimate crypto airdrops globally.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#">Latest Airdrops</a></li>
-                    <li><a href="#">Popular Articles</a></li>
-                    <li><a href="#">Submit an Airdrop</a></li>
-                    <li><a href="#">Advertise With Us</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Disclaimer</a></li>
-                    <li><a href="#">Cookie Policy</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Newsletter</h4>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Subscribe to get daily airdrop alerts.</p>
-                <input type="email" placeholder="Your Email" style="padding: 10px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 5px; color: white; width: 100%; margin-bottom: 10px;">
-                <button class="glow-btn" style="padding: 8px 20px; font-size: 0.8rem; width: 100%;">Subscribe</button>
-            </div>
+    <div class="layout">
+      <div>
+        <div class="card panel reveal"><h3>Project Description</h3>
+          <p class="muted" style="font-size:14.5px">${a.desc}</p>
+          <div class="progress" style="margin-top:18px"><i data-w="${a.participants}"></i></div>
+          <p class="muted" style="font-size:12px;margin-top:8px">${a.participants}% of allocation quota filled</p>
         </div>
-        <div class="copyright">
-            &copy; 2026 CryptoAirdrop Hub. All Rights Reserved. | Contact Us: support@cryptoairdrop.com
+        <div class="card panel reveal"><h3>Eligibility Requirements</h3>
+          <ul class="list">${a.eligibility.map(e=>`<li>${e}</li>`).join("")}</ul></div>
+        <div class="card panel reveal"><h3>How To Participate</h3>
+          <div class="steps">${a.steps.map(s=>`<div class="step"><span class="num"></span><p>${s}</p></div>`).join("")}</div></div>
+        <div class="card panel reveal"><h3>Official Links</h3>
+          <div class="links">
+            <a class="btn btn-primary" href="${a.links.web}" target="_blank" rel="noopener nofollow sponsored">🌐 Official Website</a>
+            <a class="btn btn-ghost" href="${a.links.tg}" target="_blank" rel="noopener nofollow sponsored">✈️ Telegram</a>
+            <a class="btn btn-ghost" href="${a.links.x}" target="_blank" rel="noopener nofollow sponsored">𝕏 Twitter</a>
+          </div>
+          <p class="muted" style="font-size:12px;margin-top:14px">🔗 Always cross-check links against the project's verified X profile.</p>
         </div>
-    </footer>
+        <div class="card panel risk reveal"><h3>⚠️ Risk Warning</h3>
+          <p>${a.risk}</p>
+          <p style="margin-top:10px"><b style="color:var(--danger)">DYOR:</b> Crypto airdrops carry phishing, smart-contract, sybil and regulatory risk. CryptoDropX never asks for private keys or seed phrases and never guarantees rewards. Nothing here is financial advice.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card widget reveal"><h4>📊 Quick Facts</h4>
+          <div class="mini"><b>Status</b><span style="color:var(--green);font-size:12px">${a.status}</span></div>
+          <div class="mini"><b>Chain</b><span class="muted" style="font-size:12px">${a.chain}</span></div>
+          <div class="mini"><b>Difficulty</b><span class="muted" style="font-size:12px">${a.difficulty}</span></div>
+          <div class="mini"><b>KYC</b><span class="muted" style="font-size:12px">${a.kyc}</span></div>
+          <div class="mini"><b>Cost</b><span class="muted" style="font-size:12px">Gas only</span></div>
+        </div>
+        <div class="card widget reveal"><h4>🚀 Similar Drops</h4>
+          ${AIRDROPS.filter(x=>x.slug!==a.slug&&x.tags.some(t=>a.tags.includes(t))).slice(0,4)
+            .map(x=>`<div class="mini" data-slug="${x.slug}"><div class="plogo" style="background:${x.color}">${x.symbol[0]}</div><b>${x.name}</b><span style="font-size:11px;color:var(--blue)">${x.reward}</span></div>`).join("")}
+        </div>
+        <div class="card widget reveal" style="text-align:center"><h4>📬 Get Alerts</h4>
+          <p class="muted" style="font-size:13px">Be first to know when new ${a.chain} drops go live.</p>
+          <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:12px" onclick="document.querySelector('#newsForm').scrollIntoView({behavior:'smooth'});location.hash='#/'">Subscribe</button>
+        </div>
+      </aside>
+    </div>
+  </div></section>`;
+  $$("#view-detail .mini").forEach(m=>m.onclick=()=>location.hash="#/airdrop/"+m.dataset.slug);
+  startCountdown(a);observeReveal();
+}
+let cdTimer;
+function startCountdown(a){
+  clearInterval(cdTimer);
+  const tick=()=>{
+    const box=$("#cd");if(!box)return clearInterval(cdTimer);
+    let ms=new Date(a.end)-Date.now();
+    if(ms<0){box.innerHTML='<div class="cd" style="min-width:auto;padding:12px 18px"><b style="color:var(--danger)">ENDED</b></div>';return}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    box.innerHTML=[[d,"Days"],[h,"Hrs"],[m,"Min"],[s,"Sec"]].map(([v,l])=>`<div class="cd"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+  };tick();cdTimer=setInterval(tick,1000);
+}
 
-    <script>
-        // 1. Hide Loading Screen
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').style.opacity = '0';
-                document.getElementById('loader').style.visibility = 'hidden';
-            }, 800);
-        });
+/* ============================================================
+   ROUTER + PAGE TRANSITION
+============================================================ */
+function route(){
+  const h=location.hash;
+  const home=$("#view-home"),det=$("#view-detail");
+  if(h.startsWith("#/airdrop/")){
+    home.hidden=true;det.hidden=false;renderDetail(h.split("/")[2]);
+    scrollTo({top:0,behavior:"instant"in document.body.style?"instant":"auto"});
+  }else{
+    clearInterval(cdTimer);det.hidden=true;det.innerHTML="";home.hidden=false;
+    document.title="CryptoDropX — Futuristic Crypto Airdrops, News & Rewards";
+    if(h&&h!=="#/"&&h!=="#"){const el=$(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),60)}
+    else scrollTo({top:0,behavior:"smooth"});
+    observeReveal();
+  }
+  $$(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===h||(h===""&&a.getAttribute("href")==="#/")));
+  closeMenu();
+}
+addEventListener("hashchange",route);
 
-        // 2. Scroll Reveal Animation
-        const reveals = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
-        reveals.forEach(el => observer.observe(el));
-    </script>
-</body>
-</html>
+/* ============================================================
+   LEGAL / COMPANY PAGES (modal)
+============================================================ */
+const PAGES={
+  about:{t:"About Us",b:`<p>CryptoDropX is an independent research platform tracking crypto airdrops, testnet campaigns and on-chain reward programmes across 40+ networks.</p>
+    <h4>Our Mission</h4><p>Make early-stage crypto opportunities discoverable, transparent and safe — without the noise, scams and paid hype.</p>
+    <h4>How We Verify</h4><ul><li>Official-source cross-checking (website, X, Telegram, docs)</li><li>Contract address & domain verification</li><li>Team, funding and audit background review</li><li>Community reports & continuous re-scoring</li></ul>
+    <h4>Editorial Independence</h4><p>Sponsored listings are always labelled. A payment never buys a positive risk rating.</p>`},
+  contact:{t:"Contact Us",b:`<p>Questions, corrections or partnership requests? Send us a message.</p>
+    <form id="contactForm"><div class="field"><label>Name</label><input required placeholder="Your name"></div>
+    <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+    <div class="field"><label>Message</label><textarea rows="4" required placeholder="How can we help?"></textarea></div>
+    <button class="btn btn-primary" type="submit">Send Message ⚡</button></form>
+    <p style="margin-top:16px">📧 hello@cryptodropx.example • ✈️ @cryptodropx</p>`},
+  privacy:{t:"Privacy Policy",b:`<p class="muted">Last updated: 01 December 2026</p>
+    <h4>1. Data We Collect</h4><p>Email address (newsletter), basic analytics (page views, device type) and cookies. We never request private keys, seed phrases or wallet approvals.</p>
+    <h4>2. How We Use It</h4><ul><li>Sending the newsletter you opted into</li><li>Improving content and site performance</li><li>Preventing spam and abuse</li></ul>
+    <h4>3. Sharing</h4><p>We do not sell personal data. Limited processors (email provider, analytics) may process data under contract.</p>
+    <h4>4. Your Rights</h4><p>Access, correction, deletion and unsubscribe at any time via privacy@cryptodropx.example.</p>
+    <h4>5. Retention</h4><p>Newsletter data is kept until you unsubscribe; analytics is aggregated after 14 months.</p>`},
+  terms:{t:"Terms & Conditions",b:`<p class="muted">Last updated: 01 December 2026</p>
+    <h4>1. Acceptance</h4><p>By using CryptoDropX you agree to these terms. If you disagree, please stop using the site.</p>
+    <h4>2. Informational Purpose</h4><p>All content is provided for information only and does not constitute financial, legal or tax advice.</p>
+    <h4>3. No Guarantee</h4><p>Airdrop rules, dates, eligibility and rewards are set by third-party projects and may change or be cancelled without notice.</p>
+    <h4>4. User Conduct</h4><ul><li>No scraping, spam or automated abuse</li><li>No submission of fraudulent or phishing projects</li><li>No sybil farming guidance or illegal activity</li></ul>
+    <h4>5. Liability</h4><p>CryptoDropX is not liable for losses arising from participation in any listed campaign.</p>
+    <h4>6. Changes</h4><p>We may update these terms; continued use means acceptance.</p>`},
+  disclaimer:{t:"Disclaimer",b:`<h4>Not
